@@ -1,57 +1,60 @@
-# YouTube 视频下载器
+# YouTube Video Downloader
 
-免费在线 YouTube 视频下载工具，支持多种格式和分辨率。
+A free online YouTube video downloader supporting multiple formats and resolutions.
 
-## ✨ 功能特性
+> 🇨🇳 [中文文档](README_CN.md)
 
-- 🎬 **高清视频下载** - 支持 1080p、720p、480p 等多种分辨率
-- 🎵 **音频提取** - 单独下载音频（M4A、MP3 格式）
-- 🔧 **音视频合并** - 使用 ffmpeg.wasm 在浏览器本地合并分离的音视频
-- 📱 **响应式设计** - 完美适配手机、平板、电脑
-- 🚀 **无需注册** - 打开即用，无需登录
-- 🔒 **隐私保护** - 音视频合并全程本地处理，文件不上传服务器
+## ✨ Features
 
-## 📸 界面预览
+- 🎬 **HD Video Download** - Support 1080p, 720p, 480p and more
+- 🎵 **Audio Extract** - Download audio separately (M4A, MP3)
+- 🔧 **Merge Audio & Video** - Merge separated streams using ffmpeg.wasm in browser
+- 📱 **Responsive Design** - Perfect for mobile, tablet, and desktop
+- 🚀 **No Registration** - Use instantly, no login required
+- 🔒 **Privacy Protection** - Audio/video merging processed locally, files never leave your device
 
-### 首页 - 视频下载
+## 📸 Preview
+
+### Home Page - Video Download
 ```
 ┌─────────────────────────────────────────────────┐
-│  Logo    YouTube 视频下载器       [下载] [合并]  │
+│  Logo    YouTube Video Downloader               │
 ├─────────────────────────────────────────────────┤
 │                                                 │
-│           YouTube 视频下载                       │
-│         免费、快速、无需注册                      │
+│           YouTube Video Download                │
+│            Free, Fast, No Signup                │
 │                                                 │
 │  ┌─────────────────────────────────────────┐    │
-│  │  粘贴 YouTube 链接...         [解析]    │    │
+│  │  Paste YouTube link here...   [Parse]   │    │
 │  └─────────────────────────────────────────┘    │
 │                                                 │
 │  ┌─────────────────────────────────────────┐    │
-│  │  [缩略图]    │  视频标题                  │    │
-│  │              │  上传者 | 时长 3:45        │    │
-│  │              │                           │    │
-│  │              │  下载格式:                 │    │
-│  │              │  ├ 1080p MP4 - 50MB [下载] │    │
-│  │              │  ├ 720p MP4 - 30MB  [下载] │    │
-│  │              │  └ 音频 M4A - 5MB   [下载] │    │
+│  │  [Thumbnail]   │  Video Title            │    │
+│  │                │  Uploader | 3:45        │    │
+│  │                │                         │    │
+│  │                │  Download Formats:      │    │
+│  │                │  ├ 1080p MP4 - 50MB     │    │
+│  │                │  ├ 720p MP4 - 30MB      │    │
+│  │                │  └ Audio M4A - 5MB      │    │
 │  └─────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────┘
 ```
 
-### 合并页 - 音视频合并
+### Merge Page - Audio & Video Merge
 ```
 ┌─────────────────────────────────────────────────┐
 │                                                 │
-│              音视频合并                          │
-│    将 YouTube 分离的视频和音频文件合并为完整视频  │
+│            Merge Audio & Video                  │
+│   Combine YouTube's separated video and audio   │
+│              into one file                      │
 │                                                 │
 │  ┌──────────────┐      ┌──────────────┐        │
-│  │   📹 视频    │      │   🎵 音频    │        │
-│  │  拖拽或点击  │      │  拖拽或点击  │        │
-│  │   选择文件   │      │   选择文件   │        │
+│  │   📹 Video   │      │   🎵 Audio   │        │
+│  │ Drag & Drop  │      │ Drag & Drop  │        │
+│  │  or Click    │      │  or Click    │        │
 │  └──────────────┘      └──────────────┘        │
 │                                                 │
-│              [开始合并]                          │
+│              [Start Merge]                      │
 │                                                 │
 │  ┌─────────────────────────────────────────┐    │
 │  │  ████████████████████░░░░░░  75%        │    │
@@ -60,184 +63,185 @@
 └─────────────────────────────────────────────────┘
 ```
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
-├── index.php              # 首页入口
-├── merge.php              # 合并页入口
-├── config.php             # 配置文件
-├── build.php              # 静态页面生成脚本
-├── README.md              # 项目说明
+├── index.php              # Home page entry
+├── merge.php              # Merge page entry
+├── config.php             # Configuration file
+├── build.php              # Static page generator
+├── README.md              # English documentation
+├── README_CN.md           # Chinese documentation
 ├── assets/
 │   ├── css/
-│   │   └── style.css      # 样式文件
+│   │   └── style.css      # Stylesheet
 │   ├── js/
-│   │   ├── app.js         # 下载页逻辑
-│   │   └── merge.js       # 合并页逻辑
+│   │   ├── app.js         # Download page logic
+│   │   └── merge.js       # Merge page logic
 │   └── wasm/
-│       ├── ffmpeg.min.js  # ffmpeg 主程序
-│       ├── ffmpeg-core.js # ffmpeg 核心
-│       └── ffmpeg-core.wasm # ffmpeg 二进制
+│       ├── ffmpeg.min.js  # ffmpeg main script
+│       ├── ffmpeg-core.js # ffmpeg core logic
+│       └── ffmpeg-core.wasm # ffmpeg binary
 ├── templates/
-│   ├── layout.php         # 主布局模板
-│   ├── home.php           # 首页模板
-│   ├── merge.php          # 合并页模板
+│   ├── layout.php         # Main layout template
+│   ├── home.php           # Home page template
+│   ├── merge.php          # Merge page template
 │   └── partials/
-│       ├── header.php     # 头部模板
-│       └── footer.php     # 底部模板
-└── dist/                  # 静态文件输出目录（上线时使用）
+│       ├── header.php     # Header template
+│       └── footer.php     # Footer template
+└── dist/                  # Static output directory
 ```
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境要求
+### Requirements
 
-- PHP 7.4 或更高版本
-- 后端 API 服务
+- PHP 7.4 or higher
+- Backend API service
 
-### 安装步骤
+### Installation
 
-1. **克隆或下载项目**
+1. **Clone or download the project**
    ```bash
-   # 将项目文件放到你的 Web 服务器目录
+   # Place project files in your web server directory
    ```
 
-2. **配置后端 API**
+2. **Configure backend API**
    
-   编辑 `config.php`：
+   Edit `config.php`:
    ```php
    return [
-       'api_base_url' => 'http://127.0.0.1:8000',  // 修改为你的后端 API 地址
-       'site_name' => 'YouTube 视频下载器',
-       'site_description' => '免费在线 YouTube 视频下载，支持多种格式和分辨率',
+       'api_base_url' => 'http://127.0.0.1:8000',  // Your backend API URL
+       'site_name' => 'YouTube Video Downloader',
+       'site_description' => 'Free online YouTube video downloader with multiple formats and resolutions',
    ];
    ```
 
-3. **启动开发服务器**
+3. **Start development server**
    ```bash
    php -S 127.0.0.1:3000
    ```
 
-4. **访问应用**
+4. **Access the application**
    
-   打开浏览器访问 http://127.0.0.1:3000
+   Open browser and visit http://127.0.0.1:3000
 
-## 📖 使用指南
+## 📖 User Guide
 
-### 下载视频
+### Download Video
 
-1. 复制 YouTube 视频链接
-2. 粘贴到输入框
-3. 点击「解析」按钮
-4. 选择需要的格式和分辨率
-5. 点击「下载」按钮
+1. Copy YouTube video URL
+2. Paste into the input box
+3. Click "Parse" button
+4. Select desired format and resolution
+5. Click "Download" button
 
-### 合并音视频
+### Merge Audio & Video
 
-YouTube 高清视频通常视频和音频是分开的，下载后需要合并才能有声音：
+YouTube HD videos often have separated video and audio streams. You need to merge them after download:
 
-1. 点击导航栏「合并音视频」
-2. 拖入或选择视频文件（无声音的 MP4）
-3. 拖入或选择音频文件（M4A/MP3）
-4. 点击「开始合并」
-5. 等待合并完成，下载结果
+1. Click "Merge" in the navigation bar
+2. Drag and drop or select video file (MP4 without audio)
+3. Drag and drop or select audio file (M4A/MP3)
+4. Click "Start Merge"
+5. Wait for completion and download result
 
-> 💡 **提示**：音视频合并完全在浏览器中处理，文件不会上传到任何服务器。
+> 💡 **Tip**: Audio/video merging is processed entirely in your browser. Files never leave your device.
 
-## ⚙️ 技术栈
+## ⚙️ Tech Stack
 
-| 技术 | 用途 |
-|------|------|
-| **PHP** | 模板渲染、静态页面生成 |
-| **HTML/CSS/JavaScript** | 前端界面和交互 |
-| **ffmpeg.wasm** | 浏览器端音视频处理 |
+| Technology | Purpose |
+|------------|---------|
+| **PHP** | Template rendering, static page generation |
+| **HTML/CSS/JavaScript** | Frontend interface and interaction |
+| **ffmpeg.wasm** | Browser-based audio/video processing |
 
-## 🌐 部署
+## 🌐 Deployment
 
-### 开发环境
+### Development
 
 ```bash
 php -S 127.0.0.1:3000
 ```
 
-### 生产环境
+### Production
 
-1. **生成静态文件**
+1. **Generate static files**
    ```bash
    php build.php
    ```
 
-2. **部署 `dist/` 目录**
+2. **Deploy `dist/` directory**
    
-   将 `dist/` 目录下的文件上传到你的 Web 服务器。
+   Upload files from `dist/` to your web server.
 
-3. **配置 Web 服务器**
+3. **Configure web server**
    
-   确保服务器支持 PHP（如果使用动态版本）。
+   Ensure server supports PHP (if using dynamic version).
 
-## 🔧 配置说明
+## 🔧 Configuration
 
 ### config.php
 
 ```php
 return [
-    // 后端 API 地址
+    // Backend API URL
     'api_base_url' => 'http://127.0.0.1:8000',
     
-    // 站点名称
-    'site_name' => 'YouTube 视频下载器',
+    // Site name
+    'site_name' => 'YouTube Video Downloader',
     
-    // 站点描述（用于 SEO）
-    'site_description' => '免费在线 YouTube 视频下载，支持多种格式和分辨率',
+    // Site description (for SEO)
+    'site_description' => 'Free online YouTube video downloader with multiple formats and resolutions',
 ];
 ```
 
-## ❓ 常见问题
+## ❓ FAQ
 
-### Q: 为什么下载的视频没有声音？
+### Q: Why is there no audio in downloaded video?
 
-A: YouTube 高清视频（1080p 及以上）通常视频和音频是分开的。你需要：
-1. 分别下载视频和音频文件
-2. 使用「合并音视频」功能将它们合并
+A: YouTube HD videos (1080p and above) usually have separated video and audio streams. You need to:
+1. Download both video and audio files
+2. Use "Merge" feature to combine them
 
-### Q: 合并视频很慢怎么办？
+### Q: Video merging is slow?
 
-A: ffmpeg.wasm 在浏览器中运行，速度取决于：
-- 文件大小
-- 电脑性能
-- 浏览器版本
+A: ffmpeg.wasm runs in your browser. Speed depends on:
+- File size
+- Computer performance
+- Browser version
 
-建议使用 Chrome 或 Edge 浏览器。
+Recommended: Chrome or Edge browser.
 
-### Q: 文件会上传到服务器吗？
+### Q: Are files uploaded to server?
 
-A: 不会。音视频合并完全在浏览器中处理，文件不会离开你的电脑。
+A: No. Audio/video merging is processed entirely in your browser. Files never leave your device.
 
-### Q: 支持哪些浏览器？
+### Q: Which browsers are supported?
 
-A: 推荐使用现代浏览器：
+A: Modern browsers recommended:
 - Chrome 80+
 - Edge 80+
 - Firefox 80+
 - Safari 15+
 
-## 📝 更新日志
+## 📝 Changelog
 
 ### v1.0.0 (2026-06-04)
-- ✨ 初始版本发布
-- ✨ YouTube 视频解析和下载
-- ✨ 多格式、多分辨率支持
-- ✨ 音视频合并功能（ffmpeg.wasm）
-- ✨ 响应式设计
+- ✨ Initial release
+- ✨ YouTube video parsing and download
+- ✨ Multiple formats and resolutions
+- ✨ Audio/video merge feature (ffmpeg.wasm)
+- ✨ Responsive design
 
-## 🙏 致谢
+## 🙏 Acknowledgements
 
-- [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) - 浏览器端音视频处理
-- [MediaSnag](https://mediasnag.com/) - 视频解析 API 服务
+- [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) - Browser-based audio/video processing
+- [MediaSnag](https://mediasnag.com/) - Video parsing API service
 
-## 📄 许可
+## 📄 License
 
-本项目仅供个人学习使用。
+This project is for personal learning use only.
 
 ---
 
